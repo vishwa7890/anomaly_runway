@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Runway Anomaly Detection</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-plane"></i> Airport Runway Anomaly Detection</h1>
+            <p>Upload an image of the runway to detect anomalies and unauthorized objects</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="upload-container" id="upload-container">
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & Drop your runway image or</p>
+                    <label for="file-input" class="upload-button">Browse Files</label>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+                <div class="preview-container" id="preview-container" style="display: none;">
+                    <img id="preview-image" src="#" alt="Preview">
+                    <button id="analyze-btn" class="analyze-button">Analyze Runway</button>
+                    <button id="reset-btn" class="reset-button">Upload New Image</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="results-section" style="display: none;">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processing image and running detection models...</p>
+            </div>
+
+            <div class="results-container" id="results-container" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <div class="image-comparison">
+                    <div class="original-image">
+                        <h3>Original Image</h3>
+                        <img id="original-image-display" src="#" alt="Original Image">
+                    </div>
+                    <div class="annotated-image">
+                        <h3>Detected Objects</h3>
+                        <img id="annotated-image-display" src="#" alt="Annotated Image">
+                    </div>
+                </div>
+
+                <div class="detection-results">
+                    <div class="metrics-panel">
+                        <div class="metric-card" id="reconstruction-error">
+                            <h3>Reconstruction Error</h3>
+                            <div class="metric-value">0.0000</div>
+                        </div>
+                        <div class="metric-card" id="scene-complexity">
+                            <h3>Scene Complexity</h3>
+                            <div class="metric-value">0.00</div>
+                        </div>
+                        <div class="metric-card" id="edge-density">
+                            <h3>Edge Density</h3>
+                            <div class="metric-value">0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="status-panel" id="status-panel">
+                        <div class="panel-header">
+                            <h3>Runway Status</h3>
+                            <div class="status-indicator" id="status-indicator">Unknown</div>
+                        </div>
+                        <div class="status-content" id="status-content">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="objects-panel">
+                        <div class="expected-objects" id="expected-objects">
+                            <h3>Expected Runway Activity</h3>
+                            <div class="objects-list" id="expected-objects-list">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="hazards-panel" id="hazards-panel">
+                            <h3>Detected Hazards</h3>
+                            <div class="hazards-container" id="hazards-container">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-panel" id="action-panel" style="display: none;">
+                        <h3>🚨 EMERGENCY ACTIONS REQUIRED:</h3>
+                        <ol>
+                            <li>Immediately notify airport control tower</li>
+                            <li>Suspend runway operations if critical hazards detected</li>
+                            <li>Deploy ground crew for object removal</li>
+                            <li>Document incident with timestamp and object details</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body> 
+</html>
